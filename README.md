@@ -1,144 +1,115 @@
-# EcoSense Skincare 🌿
+# EcoSense
 
-EcoSense Skincare is a responsive, web-based application designed to showcase and manage skincare products across various categories. It allows users to explore, search, and manage products with a smooth shopping experience and includes an admin dashboard for backend operations.
+### Project Overview
+EcoSense Skincare is a web-based application designed to showcase and manage skincare products across various categories. The project enables users to explore products, add them to their cart, and manage their shopping experience. It also includes functionalities for user authentication and admin-level user management.
 
----
+#### Features
+1. **User Functionality:**
+   - Login and Signup pages for authentication.
+   - Browse products by category (e.g., Cleanser, Moisturizer).
+   - Add products to a shopping cart and manage quantities.
+   - Search and sort products dynamically.
 
-## 🚀 Features
+2. **Admin Dashboard:**
+   - Manage user accounts (view, delete).
+   - Add, update, and delete product information.
+   - View user carts and activity.
 
-### 👤 User Functionality
-- Login and Signup for user authentication
-- Browse products by categories (e.g., Cleanser, Moisturizer)
-- Add products to shopping cart and manage quantities
-- Dynamic search, sort, and filtering of products
+3. **Responsive Design:**
+   - Aesthetic olive-green theme with a consistent layout.
+   - Optimized for desktop and mobile devices.
 
-### 🛠️ Admin Dashboard
-- Manage user accounts (view/delete)
-- Add, update, and delete product listings
-- View user carts and recent activity
+4. **Dynamic Product Display:**
+   - Products fetched dynamically from a database or JSON file.
+   - Filter and sort options for an enhanced user experience.
 
-### 📱 Responsive Design
-- Olive-green aesthetic theme with consistent layout
-- Optimized for desktop and mobile devices
+5. **Technologies Used:**
+   - **Frontend:** HTML, CSS, JavaScript (with AJAX for dynamic content loading).
+   - **Backend:** PHP for server-side scripting.
+   - **Database:** MySQL (via phpMyAdmin).
+   - **Styling:** Olive-green aesthetic theme and gradients.
 
-### ⚙️ Dynamic Product Display
-- Products loaded dynamically via database or JSON
-- Enhanced user experience with filters and sort options
+#### **Directory Structure**
 
----
-
-## 🧰 Tech Stack
-
-| Layer       | Technology                            |
-|-------------|----------------------------------------|
-| Frontend    | HTML, CSS, JavaScript (AJAX)          |
-| Backend     | PHP                                   |
-| Database    | MySQL (via phpMyAdmin)                |
-| Styling     | Custom olive-green theme              |
-
----
-
-## 🗂️ Project Structure
-
-EcoSense/
+project/
 ├── assets/
-│ ├── css/
-│ │ └── styles.css
-│ ├── images/
-│ └── js/
-│ └── category-script.js
+│   ├── css/
+│   │   └── styles.css        # Application-wide styling
+│   ├── images/               # Product and background images
+│   ├── js/
+│       └── category-script.js # JavaScript for product categories
 ├── includes/
-│ ├── db_connection.php
-│ ├── header.php
-│ └── footer.php
+│   ├── db_connection.php     # Database connection script
+│   ├── header.php            # Reusable header
+│   ├── footer.php            # Reusable footer
 ├── public/
-│ ├── index.php
-│ ├── categories.php
-│ ├── cleanser.php
-│ ├── cart.php
-│ ├── login.php
-│ └── signup.php
+│   ├── index.php             # Home page
+│   ├── categories.php        # Categories page
+│   ├── cleanser.php          # Cleanser-specific page
+│   ├── cart.php              # Shopping cart
+│   ├── login.php             # User login
+│   ├── signup.php            # User registration
 ├── admin/
-│ ├── user_dashboard.php
-│ └── product_dashboard.php
+│   ├── user_dashboard.php    # Admin user management
+│   ├── product_dashboard.php # Admin product management
 ├── sql/
-│ └── schema.sql
-└── README.md
+│   └── schema.sql            # Database schema for setup
+└── README.md                 # Project documentation
 
+### **Database Schema**
+- **Users Table:**
+  - `id`: Primary Key
+  - `username`: User's name
+  - `email`: User's email (unique)
+  - `password_hash`: Encrypted password
 
----
+- **Categories Table:**
+  - `id`: Primary Key
+  - `name`: Category name
+  - `image_path`: Image path for the category
 
-## 🧾 Database Schema
+- **Products Table:**
+  - `id`: Primary Key
+  - `name`: Product name
+  - `price`: Product price
+  - `category`: Associated category
+  - `image_path`: Image path for the product
 
-### Users Table
-- `id` (Primary Key)
-- `username`
-- `email` (unique)
-- `password_hash`
+- **Cart Table:**
+  - `id`: Primary Key
+  - `user_id`: Foreign key (links to Users table)
+  - `product_id`: Foreign key (links to Products table)
+  - `quantity`: Number of items in the cart
 
-### Categories Table
-- `id` (Primary Key)
-- `name`
-- `image_path`
+#### **Setup Instructions**
+1. **Database Setup:**
+   - Import the `schema.sql` file into phpMyAdmin to create necessary tables.
 
-### Products Table
-- `id` (Primary Key)
-- `name`
-- `price`
-- `category`
-- `image_path`
+2. **Application Setup:**
+   - Place all project files in a web server directory (e.g., XAMPP `htdocs` folder).
+   - Update `db_connection.php` with your database credentials.
 
-### Cart Table
-- `id` (Primary Key)
-- `user_id` (Foreign Key)
-- `product_id` (Foreign Key)
-- `quantity`
+3. **Run the Application:**
+   - Open `index.php` in your browser to explore the application.
 
----
+#### **Key Screens**
+1. **Home Page:** Introduction and navigation to categories.
+2. **Login/Signup Pages:** User authentication.
+3. **Admin Dashboard:** Manage users and products.
+4. **Cleanser Page:** Example of a dynamically populated product page.
 
-## ⚙️ Setup Instructions
+#### **Future Enhancements**
+- Advanced filtering and recommendation system.
+- Payment gateway integration.
+- User reviews and ratings for products.
 
-### 📌 Database Setup
-1. Import the `schema.sql` file in phpMyAdmin to create the necessary tables.
+#### **Credits**
+Developed by TEAM MEMBERS:
+- JYOSTNA SREE SOMISETTY,
+- SIREESHA KUCHIMANCHI, 
+- MEGHANA VEERLA,
+- SREE RAMA VIJAY TUMMALAPALLI 
+- SAITEJA THODIGOPPULA
+as part of the EcoSense Skincare project.
 
-### 🖥️ Application Setup
-1. Place the entire project folder inside your web server directory (e.g., `htdocs` if using XAMPP).
-2. Update database credentials in `includes/db_connection.php`.
-
-### ▶️ Running the Application
-- Open `public/index.php` in your browser to start using the app.
-
----
-
-## 📸 Key Screens
-
-- **Home Page** – Introduction and navigation
-- **Login/Signup** – User registration and login
-- **Categories Page** – Dynamic listing by category
-- **Cleanser Page** – Sample dynamic product page
-- **Admin Dashboard** – Manage users and products
-
----
-
-## 🔮 Future Enhancements
-
-- Advanced filtering and recommendation engine
-- Payment gateway integration
-- Product reviews and user ratings
-
----
-
-## 👩‍💻 Team Members
-
-- Jyostna Sree Somisetty  
-- Sireesha Kuchimanchi  
-- **Meghana Veerla**  
-- Sree Rama Vijay Tummalapalli  
-- Saiteja Thodigoppula  
-
----
-
-## 📄 License
-
-This project is for academic and educational purposes only.
-
+This README provides an overview of the application, including its functionality, structure, and setup instructions, to assist in deployment and usage.
